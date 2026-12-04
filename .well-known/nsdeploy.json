@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "maple_public_library",
+      "front_man": "public_library",
+      "aliases": [
+        "maple_public_library",
+        "public_library"
+      ],
+      "url": "maple_public_library"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

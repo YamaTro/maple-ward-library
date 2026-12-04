@@ -1,0 +1,89 @@
+{
+  "brand": "Maple Ward Public Library",
+  "networks": [
+    {
+      "name": "maple_public_library",
+      "front_man": "public_library",
+      "hocon": "./maple_public_library.network.json",
+      "description": "Check library card requirements and find a card pickup time.",
+      "tags": [
+        "civic-services",
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "What do I need for a new library card tomorrow morning?",
+        "I just moved. Can I get proof of residency before my library visit tomorrow?",
+        "Can you upload my ID?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://yamatro.github.io",
+    "https://maple-ward-transit.vercel.app"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls to the listed partner origins require visitor consent across origins."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "maple_public_library",
+    "front_man": "public_library",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#674116"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "maple_public_library",
+        "front_man": "public_library",
+        "aliases": [
+          "maple_public_library",
+          "public_library"
+        ],
+        "url": "maple_public_library"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "library_desk",
+      "library_card_draft"
+    ]
+  },
+  "partner_networks": [
+    {
+      "name": "Town Hall",
+      "url": "https://yamatro.github.io/maple-ward-town-hall/maple_town_hall"
+    },
+    {
+      "name": "Local Transit",
+      "url": "https://maple-ward-transit.vercel.app/maple_local_transit"
+    }
+  ]
+}
